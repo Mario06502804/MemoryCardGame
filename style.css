@@ -1,0 +1,123 @@
+/**/
+body {
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  background: #1d010191;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  color: #000000;
+  letter-spacing: 5px;
+  box-shadow: 0 3px 8px rgba(245, 5, 5, 0.4);
+  
+}
+
+#game-board {
+  display: grid; /* 5x4 Karten*/
+  grid-template-columns: repeat(5, 160px);
+  gap: 10px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* === Karten === */
+.card {
+  width: 160px;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+}
+/*wenn karte .flip durch JS bekommt dreht sie sich um 1.5 mal */
+.card.flip .card-inner {
+  transform: rotateY(540deg);/*Rotation 1.5x*/
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 3px 8px white;
+}
+
+.card-front {
+  background:black;
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back {
+  background:black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 10px;
+  background-color: ;
+  display: block;
+}
+
+/* === Overlay bei Sieg === */
+#win-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.overlay-content {
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 1s ease forwards;
+}
+
+.overlay-content img {
+  max-width: 400px;
+  width: 90%;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,0,0,0.6);
+}
+
+.overlay-content h2 {
+  margin-top: 20px;
+  font-size: 1.8rem;
+  color: #ff0000;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
